@@ -34,6 +34,7 @@ export const Navbar = () => {
             alt="KJ Logo"
             width={40}
             height={40}
+            priority
             className="h-10 w-10 rounded-xl border border-zinc-200/80 object-cover shadow-sm dark:border-zinc-700/70"
           />
         </Link>
@@ -119,8 +120,8 @@ export const Navbar = () => {
               key={item.href}
               href={item.href}
               className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] tracking-[0.1em] transition-colors ${isActive
-                  ? "font-semibold text-white dark:text-zinc-900"
-                  : "font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                ? "font-semibold text-white dark:text-zinc-900"
+                : "font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                 }`}
             >
               {isActive && (

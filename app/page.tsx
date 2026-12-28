@@ -145,16 +145,12 @@ export default function HomePage() {
                           <span className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
                         </div>
                       ) : (
-                        <motion.button
+                        <button
                           type="button"
-                          layoutId={`skill-card-${skill.name}`}
                           onMouseEnter={() => setActiveSkill(skill)}
                           onClick={() => setActiveSkill(skill)}
-                          whileHover={{ scale: 1.15 }}
-                          whileTap={{ scale: 0.92 }}
-                          transition={{ type: "spring", stiffness: 260, damping: 22 }}
                           aria-label={skill.name}
-                          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-zinc-700/70 dark:bg-zinc-900 sm:h-14 sm:w-14"
+                          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white shadow-sm transition-transform duration-150 hover:scale-110 active:scale-95 dark:border-zinc-700/70 dark:bg-zinc-900 sm:h-14 sm:w-14"
                         >
                           <Image
                             src={skill.src}
@@ -165,7 +161,7 @@ export default function HomePage() {
                               skill.invertInDark ? "dark:invert" : ""
                             }`}
                           />
-                        </motion.button>
+                        </button>
                       )}
                     </div>
                   </div>

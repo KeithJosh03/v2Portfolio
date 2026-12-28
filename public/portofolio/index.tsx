@@ -4,7 +4,6 @@ import OSNET from './osnet.png';
 
 import Carrent from './carrent.png';
 
-import Experince from './experience.jpeg';
 import Project from './project.jpg';
 
 import SmoothCasting from './smoothcast.png'
@@ -14,7 +13,6 @@ export {
     Honey,
     OSNET,
     Carrent,
-    Experince,
     Project,
     SmoothCasting
 }
