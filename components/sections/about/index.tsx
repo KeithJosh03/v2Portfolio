@@ -84,6 +84,8 @@ export const AboutComponent = () => {
                   src="/about/computerset.jpeg"
                   alt="Keith Joshua Salaver home workspace"
                   fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
@@ -126,7 +128,7 @@ export const AboutComponent = () => {
                         key={skill.name}
                         whileHover={{ y: -2 }}
                         transition={{ duration: 0.18 }}
-                        className="group flex items-center gap-2.5 rounded-xl border border-zinc-200/85 bg-white/85 px-3 py-2.5 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/80"
+                        className="group flex items-center gap-2.5 rounded-xl border border-zinc-200/85 bg-white/95 px-3 py-2.5 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/95"
                       >
                         <Image
                           src={skill.src}
