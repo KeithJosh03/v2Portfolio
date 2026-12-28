@@ -54,6 +54,20 @@ const shopifyServices = [
   },
 ];
 
+const aiDesignServices = [
+  {
+    title: "UI/UX Web Design (Google Stitch)",
+    summary:
+      "Tell me what you want for your website, theme, or storefront—we'll talk through your vision and I'll design it with Google Stitch before building.",
+    points: [
+      "Collaborative discovery around your brand & goals",
+      "Rapid UI/UX concepts & layout exploration",
+      "Clean handoff straight into Next.js or Shopify",
+    ],
+    stack: "Google Stitch · UI/UX Design · Prototyping",
+  },
+];
+
 const aiMediaServices = [
   {
     title: "AI Product & Editorial Imagery",
@@ -76,6 +90,19 @@ const aiMediaServices = [
       "Zero heavy third-party video player bloat",
     ],
     stack: "Image-to-Video AI · MP4 Optimization",
+  },
+];
+
+const designSamples = [
+  {
+    title: "Editorial Collection & Lookbook Concept",
+    label: "Google Stitch",
+    src: "/imageandvideo/stitch-editorial.jpg",
+  },
+  {
+    title: "Luxury Product Detail Page (PDP) Concept",
+    label: "Google Stitch",
+    src: "/imageandvideo/stitch-pdp.jpg",
   },
 ];
 
@@ -213,10 +240,85 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* Track 3: AI Creative & Product Media */}
+        {/* Track 3: AI UI/UX Web Designing */}
         <section className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">03</span>
+            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+              AI UI/UX Web Designing
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6">
+            {aiDesignServices.map((service) => (
+              <div
+                key={service.title}
+                className="flex flex-col justify-between rounded-2xl border border-zinc-200/85 bg-white/85 p-6 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/75 sm:p-7"
+              >
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {service.summary}
+                  </p>
+                  <ul className="mt-4 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
+                    {service.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="mt-6 border-t border-zinc-100 pt-4 font-mono text-[11px] text-zinc-500 dark:border-zinc-800/80 dark:text-zinc-400">
+                  {service.stack}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Scrollable Google Stitch Design Previews */}
+          <div className="grid grid-cols-1 gap-6 pt-2 md:grid-cols-2">
+            {designSamples.map((design) => (
+              <figure
+                key={design.title}
+                className="overflow-hidden rounded-2xl border border-zinc-200/85 bg-white/85 p-3 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/75"
+              >
+                <div className="mb-2 flex items-center justify-between px-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                    <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                    <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  </div>
+                  <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                    Scroll to explore ↓
+                  </span>
+                </div>
+                <div className="h-[340px] w-full overflow-y-auto rounded-xl border border-zinc-200/70 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+                  <img
+                    src={design.src}
+                    alt={design.title}
+                    loading="lazy"
+                    className="h-auto w-full object-top"
+                  />
+                </div>
+                <figcaption className="mt-2.5 flex items-center justify-between px-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200">
+                    {design.title}
+                  </span>
+                  <span>{design.label}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {/* Track 4: AI Creative & Product Media */}
+        <section className="space-y-6">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">04</span>
             <h2 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
               AI Creative &amp; Product Media
             </h2>
