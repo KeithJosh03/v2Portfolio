@@ -63,9 +63,8 @@ export const skills: SkillsListProps[] = [
       { name: 'Xampp', icon: xampp },
       { name: 'Postman', icon: postman },
       { name: 'Linux', icon: linux },
-      { name: 'ChatGPT', icon:chatgpt},
-      { name: 'Cursor', icon:cursor}
-
+      { name: 'ChatGPT', icon: chatgpt },
+      { name: 'Cursor', icon: cursor }
     ],
   },
 ];

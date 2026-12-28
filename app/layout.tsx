@@ -1,13 +1,33 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components";
+import { ThemeProvider } from "@/components/theme-provider";
+import { PageTransition } from "@/components/page-transition";
 
 
-export const metadata = {
-  title: "KEITH JOSHUA SALAVER",
-  description: "KeithJoshua Portfolio",
+export const metadata: Metadata = {
+  title: {
+    default: "Keith Joshua Salaver — Full Stack & Shopify Developer",
+    template: "%s — Keith Joshua Salaver",
+  },
+  description:
+    "Full stack web developer and Shopify developer based in the Philippines.",
+  openGraph: {
+    type: "website",
+    title: "Keith Joshua Salaver — Full Stack & Shopify Developer",
+    description:
+      "Full stack web developer and Shopify developer based in the Philippines.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Keith Joshua Salaver — Full Stack & Shopify Developer",
+    description:
+      "Full stack web developer and Shopify developer based in the Philippines.",
+  },
   icons: {
-    icon: "/kj.svg",
+    icon: "/kj.jpeg?v=2",
+    shortcut: "/kj.jpeg?v=2",
+    apple: "/kj.jpeg?v=2",
   },
 };
 
@@ -18,10 +38,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="relative">
-        <Navbar />
-        {children}
+    <html lang="en" suppressHydrationWarning>
+      <body className="relative min-h-screen antialiased">
+        <ThemeProvider>
+          <Navbar />
+          <PageTransition>{children}</PageTransition>
+        </ThemeProvider>
       </body>
     </html>
   );

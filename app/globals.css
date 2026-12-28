@@ -2,8 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-  background-color: #0E111E;
+body {
+  background-color: #faf8f5;
+  color: #18181b;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #090d16;
+  color: #e2e8f0;
 }
 
 @layer base {
@@ -14,4 +21,13 @@ body{
 
 html {
   scroll-behavior: smooth;
+}
+
+.bg-grid-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.12) 1px, transparent 1px);
+}
+
+html.dark .bg-grid-pattern {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
 }

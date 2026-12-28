@@ -1,10 +1,6 @@
+import React from "react";
 import { AboutComponent } from "@/components/sections";
-import { SectionLayout } from "@/components";
 
-export default function page() {
-    return (
-    <SectionLayout>
-        <AboutComponent />
-    </SectionLayout>
-    )
+export default function AboutPage() {
+  return <AboutComponent />;
 }
