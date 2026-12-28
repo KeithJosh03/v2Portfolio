@@ -77,13 +77,14 @@ export default function HomePage() {
           className="relative mx-auto flex w-full max-w-[520px] flex-col items-center lg:col-span-6"
         >
           <div className="relative flex h-[380px] w-[380px] items-center justify-center sm:h-[470px] sm:w-[470px]">
-            {/* Soft ambient glow */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="h-80 w-80 rounded-full bg-gradient-to-tr from-amber-200/40 via-indigo-200/35 to-sky-200/40 blur-3xl dark:from-teal-500/20 dark:via-indigo-500/20 dark:to-sky-500/15 sm:h-[420px] sm:w-[420px]" />
-            </div>
+            {/* Lightweight radial glow (no heavy blur-3xl on mobile GPU) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(199,210,254,0.35)_0%,rgba(253,230,138,0.18)_45%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.14)_0%,rgba(99,102,241,0.12)_45%,transparent_70%)]"
+            />
 
             {/* Center Spotlight: Active Skill flies here */}
-            <div className="relative z-10 flex h-44 w-44 flex-col items-center justify-center rounded-full border border-zinc-200/90 bg-white/90 p-4 text-center shadow-lg backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/90 sm:h-52 sm:w-52">
+            <div className="relative z-10 flex h-44 w-44 flex-col items-center justify-center rounded-full border border-zinc-200/90 bg-white/95 p-4 text-center shadow-lg dark:border-zinc-700/80 dark:bg-zinc-900/95 sm:h-52 sm:w-52">
               <motion.div
                 key={activeSkill.name}
                 layoutId={`skill-card-${activeSkill.name}`}
@@ -119,12 +120,8 @@ export default function HomePage() {
               </AnimatePresence>
             </div>
 
-            {/* Slowly rotating ring of skill logos */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-              className="pointer-events-none absolute inset-0"
-            >
+            {/* GPU-accelerated CSS rotating ring of skill logos */}
+            <div className="pointer-events-none absolute inset-0 animate-[spin_50s_linear_infinite] will-change-transform">
               {/* Dashed ring guide */}
               <div className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-zinc-300/80 dark:border-zinc-700/70 sm:h-[385px] sm:w-[385px]" />
 
@@ -141,11 +138,8 @@ export default function HomePage() {
                     style={{ left: `${x}%`, top: `${y}%` }}
                     className="pointer-events-auto absolute z-20 -translate-x-1/2 -translate-y-1/2"
                   >
-                    {/* Counter-rotate so logos stay upright */}
-                    <motion.div
-                      animate={{ rotate: -360 }}
-                      transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-                    >
+                    {/* Counter-rotate via CSS so logos stay upright */}
+                    <div className="animate-[spin_50s_linear_infinite_reverse] will-change-transform">
                       {isSelected ? (
                         <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-dashed border-zinc-400/70 bg-zinc-200/30 dark:border-zinc-600/70 dark:bg-zinc-800/30 sm:h-14 sm:w-14">
                           <span className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
@@ -156,27 +150,28 @@ export default function HomePage() {
                           layoutId={`skill-card-${skill.name}`}
                           onMouseEnter={() => setActiveSkill(skill)}
                           onClick={() => setActiveSkill(skill)}
-                          whileHover={{ scale: 1.18 }}
+                          whileHover={{ scale: 1.15 }}
                           whileTap={{ scale: 0.92 }}
                           transition={{ type: "spring", stiffness: 260, damping: 22 }}
                           aria-label={skill.name}
-                          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white/95 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md dark:border-zinc-700/70 dark:bg-zinc-900/90 sm:h-14 sm:w-14"
+                          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-zinc-700/70 dark:bg-zinc-900 sm:h-14 sm:w-14"
                         >
                           <Image
                             src={skill.src}
                             alt={skill.name}
                             width={38}
                             height={38}
-                            className={`h-8 w-8 rounded-md object-contain sm:h-9 sm:w-9 ${skill.invertInDark ? "dark:invert" : ""
-                              }`}
+                            className={`h-8 w-8 rounded-md object-contain sm:h-9 sm:w-9 ${
+                              skill.invertInDark ? "dark:invert" : ""
+                            }`}
                           />
                         </motion.button>
                       )}
-                    </motion.div>
+                    </div>
                   </div>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
         </section>
       </div>
