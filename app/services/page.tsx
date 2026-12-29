@@ -27,6 +27,17 @@ const webServices = [
     ],
     stack: "Laravel · PHP · MySQL · REST APIs",
   },
+  {
+    title: "Website Redesign",
+    summary:
+      "Transforming outdated or underperforming websites into modern, fast, and high-converting builds.",
+    points: [
+      "Modern UI/UX & responsive layout overhaul",
+      "Faster load times & cleaner codebase",
+      "SEO-safe migration & structure",
+    ],
+    stack: "Next.js · Tailwind · Redesign",
+  },
 ];
 
 const shopifyServices = [
@@ -42,15 +53,15 @@ const shopifyServices = [
     stack: "Liquid · OS 2.0 · Vanilla JS · Shopify CLI",
   },
   {
-    title: "Speed & Storefront Maintenance",
+    title: "Speed, SEO & Storefront Maintenance",
     summary:
-      "Removing slow third-party scripts, optimizing Core Web Vitals, and keeping production stores running smoothly.",
+      "Removing slow third-party scripts, optimizing Core Web Vitals, on-page SEO, and analytics integration to keep production stores running smoothly.",
     points: [
       "Lighthouse & mobile speed optimization",
-      "Liquid loop & image srcset cleanup",
+      "On-page SEO, metadata & analytics setup",
       "Ongoing bug fixes & safe staging updates",
     ],
-    stack: "Performance · Theme Check · Git",
+    stack: "Performance · SEO · Analytics · Git",
   },
 ];
 
@@ -78,7 +89,7 @@ const aiMediaServices = [
       "Editorial lifestyle & studio scenes",
       "Optimized web assets ready for OS 2.0",
     ],
-    stack: "AI Image Gen · Art Direction · Audley & Heir",
+    stack: "Higgsfield · AI Image Gen · Art Direction",
   },
   {
     title: "Image-to-Video Product Motion",
@@ -89,7 +100,18 @@ const aiMediaServices = [
       "Lightweight MP4 loops for hero & PDP sections",
       "Zero heavy third-party video player bloat",
     ],
-    stack: "Image-to-Video AI · MP4 Optimization",
+    stack: "Higgsfield · Image-to-Video AI · MP4 Optimization",
+  },
+  {
+    title: "Brand Assets, Logos & Banners",
+    summary:
+      "Custom logos, hero banners, social visuals, and promotional graphics tailored to match your store or web app's identity.",
+    points: [
+      "Minimalist logos & favicon marks",
+      "Hero banners & seasonal campaign graphics",
+      "Web-ready SVG, PNG & WebP exports",
+    ],
+    stack: "AI Visuals · Brand Identity · Web Graphics",
   },
 ];
 
@@ -169,7 +191,7 @@ export default function ServicesPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {webServices.map((service) => (
               <div
                 key={service.title}
@@ -324,7 +346,7 @@ export default function ServicesPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {aiMediaServices.map((service) => (
               <div
                 key={service.title}
@@ -373,6 +395,7 @@ export default function ServicesPage() {
                       src={sample.image}
                       alt={sample.title}
                       fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className={`object-cover transition-opacity duration-300 ${isPlaying ? "opacity-0" : "opacity-100"
                         }`}
                     />

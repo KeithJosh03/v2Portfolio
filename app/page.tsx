@@ -26,6 +26,7 @@ const skillNodes: SkillNode[] = [
   { name: "Shopify Liquid", role: "E-Commerce Templating", src: "/skillSVG/shopifyliquid.png" },
   { name: "Antigravity", role: "Agentic Coding Assistant", src: "/skillSVG/antigravity.webp" },
   { name: "Google Stitch", role: "AI UI/UX Design", src: "/skillSVG/stitch.png" },
+  { name: "Higgsfield", role: "AI Image & Video Generation", src: "/skillSVG/higgsfield.webp" },
   { name: "ChatGPT", role: "AI Pair Programming", src: "/skillSVG/chatgpt.png" },
   { name: "Cursor", role: "AI-First Code Editor", src: "/skillSVG/cursor.svg", invertInDark: true },
   { name: "Google Cloud", role: "Cloud Infrastructure", src: "/skillSVG/gcp-svgrepo-com.svg" },

@@ -22,6 +22,7 @@ const skills = [
   { name: "GitHub", category: "backend", src: "/skillSVG/github-142-svgrepo-com.svg", invertInDark: true },
   { name: "Antigravity", category: "ai", src: "/skillSVG/antigravity.webp" },
   { name: "Google Stitch", category: "ai", src: "/skillSVG/stitch.png" },
+  { name: "Higgsfield", category: "ai", src: "/skillSVG/higgsfield.webp" },
   { name: "ChatGPT", category: "ai", src: "/skillSVG/chatgpt.png" },
   { name: "Cursor", category: "ai", src: "/skillSVG/cursor.svg", invertInDark: true },
 ] as const;
