@@ -23,6 +23,10 @@ const skills = [
   { name: "Antigravity", category: "ai", src: "/skillSVG/antigravity.webp" },
   { name: "Google Stitch", category: "ai", src: "/skillSVG/stitch.png" },
   { name: "Higgsfield", category: "ai", src: "/skillSVG/higgsfield.webp" },
+  { name: "Gemini", category: "ai", src: "/skillSVG/gemini.png" },
+  { name: "Slack", category: "comms", src: "/skillSVG/slack.png" },
+  { name: "MS Teams", category: "comms", src: "/skillSVG/msteams.webp" },
+  { name: "WhatsApp", category: "comms", src: "/skillSVG/whatsapp.avif" },
   { name: "ChatGPT", category: "ai", src: "/skillSVG/chatgpt.png" },
   { name: "Cursor", category: "ai", src: "/skillSVG/cursor.svg", invertInDark: true },
 ] as const;
@@ -52,22 +56,21 @@ export const AboutComponent = () => {
 
             <div className="space-y-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
               <p>
-                I&apos;m a Full Stack Developer and Shopify Theme Engineer based in the
-                Philippines. After graduating with an ICT specialization from the
-                University of Mindanao, I taught myself Vanilla JavaScript, PHP, and
-                MySQL by building real business tools—from pharmacy POS systems to
-                employee portals and browser extensions.
+                I&apos;m a self-taught Full Stack Developer and Shopify Theme Engineer
+                based in the Philippines. Without a formal degree, I learned by
+                building—starting with Vanilla JavaScript, PHP, and MySQL to ship
+                real business tools like POS systems, employee portals, and browser
+                extensions.
               </p>
               <p>
-                Today I focus on fast, app-free Shopify Online Store 2.0 storefronts
-                and custom web applications with React, Next.js, and Laravel. I care
-                about clean architecture, mobile speed, and writing code that&apos;s easy
-                for teams to maintain.
+                Today I help businesses build fast, modern websites and
+                e-commerce stores—from custom React, Next.js, and Laravel web apps
+                to app-free Shopify Online Store 2.0 storefronts.
               </p>
               <p>
                 Coding still feels like solving a good puzzle to me—debugging edge
                 cases, refining interfaces, and shipping things that actually help
-                people run their businesses better.
+                your website or online business run better.
               </p>
             </div>
           </div>
@@ -98,6 +101,63 @@ export const AboutComponent = () => {
           </div>
         </section>
 
+        {/* Who I Am & How I Work */}
+        <section className="grid grid-cols-1 gap-6 border-t border-zinc-200/80 pt-10 dark:border-zinc-800 md:grid-cols-2">
+          <div className="rounded-2xl border border-zinc-200/85 bg-white/85 p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/75">
+            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+              Who I Am
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Detail-oriented and proactive—I pick up new systems quickly and
+              turn complex requirements into clean, maintainable code and
+              repeatable workflows.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-zinc-200/85 bg-white/85 p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/75">
+            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+              How I Work
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              <li className="flex items-start gap-2">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+                <span>Process-driven: clean, reusable components and workflows.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+                <span>Clear communication: direct updates without the noise.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+                <span>Ownership: I anticipate edge cases and follow through.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Quick Facts */}
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            { label: "Strengths", value: "Reliable, organized, proactive problem-solver" },
+            { label: "Always Learning", value: "Adopting new tools & AI workflows" },
+            { label: "Based in", value: "Philippines (GMT+8)" },
+            { label: "Music", value: "Keeps me focused while coding" },
+            { label: "Computers & Tech", value: "Optimizing setups & workflows" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-zinc-200/80 bg-white/75 p-4 dark:border-zinc-800 dark:bg-zinc-900/60"
+            >
+              <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                {item.label}
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </section>
+
         {/* Grouped Tech Stack with Icons */}
         <section className="space-y-8 border-t border-zinc-200/80 pt-12 dark:border-zinc-800">
           <div>
@@ -109,12 +169,13 @@ export const AboutComponent = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             {(
               [
                 { key: "frontend", title: "Frontend & E-Commerce" },
                 { key: "backend", title: "Backend & Infrastructure" },
                 { key: "ai", title: "AI & Workflow" },
+                { key: "comms", title: "Communication" },
               ] as const
             ).map((group) => (
               <div key={group.key} className="space-y-4">

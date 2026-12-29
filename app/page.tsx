@@ -27,6 +27,7 @@ const skillNodes: SkillNode[] = [
   { name: "Antigravity", role: "Agentic Coding Assistant", src: "/skillSVG/antigravity.webp" },
   { name: "Google Stitch", role: "AI UI/UX Design", src: "/skillSVG/stitch.png" },
   { name: "Higgsfield", role: "AI Image & Video Generation", src: "/skillSVG/higgsfield.webp" },
+  { name: "Gemini", role: "AI Reasoning & Multimodal", src: "/skillSVG/gemini.png" },
   { name: "ChatGPT", role: "AI Pair Programming", src: "/skillSVG/chatgpt.png" },
   { name: "Cursor", role: "AI-First Code Editor", src: "/skillSVG/cursor.svg", invertInDark: true },
   { name: "Google Cloud", role: "Cloud Infrastructure", src: "/skillSVG/gcp-svgrepo-com.svg" },
@@ -129,8 +130,8 @@ export default function HomePage() {
               {skillNodes.map((skill, index) => {
                 const angle = (index / skillNodes.length) * 2 * Math.PI - Math.PI / 2;
                 const radiusPercent = 41;
-                const x = 50 + radiusPercent * Math.cos(angle);
-                const y = 50 + radiusPercent * Math.sin(angle);
+                const x = (50 + radiusPercent * Math.cos(angle)).toFixed(4);
+                const y = (50 + radiusPercent * Math.sin(angle)).toFixed(4);
                 const isSelected = activeSkill.name === skill.name;
 
                 return (
@@ -158,9 +159,8 @@ export default function HomePage() {
                             alt={skill.name}
                             width={38}
                             height={38}
-                            className={`h-8 w-8 rounded-md object-contain sm:h-9 sm:w-9 ${
-                              skill.invertInDark ? "dark:invert" : ""
-                            }`}
+                            className={`h-8 w-8 rounded-md object-contain sm:h-9 sm:w-9 ${skill.invertInDark ? "dark:invert" : ""
+                              }`}
                           />
                         </button>
                       )}
